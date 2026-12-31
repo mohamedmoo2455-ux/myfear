@@ -1,3 +1,5 @@
+const MARIAH_YT_ID = "0RyjWuK4okA"; // All I Want for Christmas Is You
+
 const enc = (o) => {
   const b = new TextEncoder().encode(JSON.stringify(o));
   let s = ""; b.forEach(x => s += String.fromCharCode(x));
@@ -12,28 +14,6 @@ const dec = (t) => {
     return JSON.parse(new TextDecoder().decode(bytes));
   } catch { return null; }
 };
-
-const ytId = (url = "") => {
-  const clean = url.trim();
-  const m = clean.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : "";
-};
-
-const compress = (file, maxW = 640, q = 0.62) => new Promise(res => {
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const s = Math.min(1, maxW / img.width);
-      const c = document.createElement("canvas");
-      c.width = img.width * s; c.height = img.height * s;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      res(c.toDataURL("image/jpeg", q));
-    };
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-});
 
 const fx = document.getElementById("fx");
 if (fx) {
@@ -63,7 +43,7 @@ const form = document.getElementById("form");
 if (form) {
   const intro = document.getElementById("intro");
   const ready = document.getElementById("ready");
-  let mode = "gift", photos = [], generatedLink = "";
+  let mode = "gift", generatedLink = "";
 
   const openMode = (m) => {
     mode = m;
@@ -79,12 +59,6 @@ if (form) {
   document.getElementById("backIntro").onclick = () => { form.style.display = "none"; intro.style.display = "block"; };
   document.getElementById("newOne").onclick = () => { ready.style.display = "none"; intro.style.display = "block"; };
 
-  document.getElementById("photos").onchange = async (e) => {
-    const files = Array.from(e.target.files || []).slice(0, 4);
-    photos = await Promise.all(files.map(f => compress(f)));
-    document.getElementById("thumbs").innerHTML = photos.map(src => `<img src="${src}" />`).join("");
-  };
-
   form.onsubmit = (e) => {
     e.preventDefault();
     const payload = {
@@ -92,14 +66,11 @@ if (form) {
       s: sender.value.trim() || "صاحبك",
       r: receiver.value.trim() || "يا غالي",
       m: mode === "confess" ? confessOnly.value.trim() : (msg.value.trim() || "2027 أحلى معاك."),
-      confess: mode === "gift" ? confess.value.trim() : "",
-      yt: mode === "gift" ? ytId(ytUrl.value) : ""
+      confess: mode === "gift" ? confess.value.trim() : ""
     };
-    const token = enc(payload);
-    try { sessionStorage.setItem("hedyty_g_" + token.slice(0, 20), JSON.stringify(photos)); } catch {}
 
     const url = new URL("gift.html", location.href);
-    url.searchParams.set("d", token);
+    url.searchParams.set("d", enc(payload));
     generatedLink = url.toString();
 
     form.style.display = "none";
@@ -127,9 +98,8 @@ if (view) {
   } else {
     lockTitle.textContent = `إلى ${d.r}`;
     lockSub.textContent = d.mode === "confess" ? `كلمة صراحة من ${d.s}` : `كارت 2027 من ${d.s}`;
-    let imgs = []; try { imgs = JSON.parse(sessionStorage.getItem("hedyty_g_" + token.slice(0, 20)) || "[]"); } catch {}
 
-    const ytWatchUrl = d.yt ? `https://www.youtube.com/watch?v=${d.yt}` : "";
+    const ytWatchUrl = `https://www.youtube.com/watch?v=${MARIAH_YT_ID}`;
 
     view.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f5c451;font-weight:800;margin-bottom:8px">
@@ -137,8 +107,9 @@ if (view) {
         <span style="color:rgba(255,255,255,0.65)">من ${d.s}</span>
       </div>
       <h2 style="margin:6px 0 10px;font-size:26px;font-weight:900">إلى ${d.r}</h2>
-      ${d.yt ? `<iframe id="ytFrame" class="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe><a class="btn yt-link" href="${ytWatchUrl}" target="_blank" rel="noreferrer">افتح الأغنية على يوتيوب</a>` : ""}
-      ${imgs.length ? `<div class="deck" id="deck"><div class="bars" id="bars"></div>${imgs.map((s, i) => `<img src="${s}" class="${i === 0 ? "show" : ""}" />`).join("")}</div>` : `<p style="font-size:11px;color:rgba(255,255,255,0.45);margin:6px 0 10px">الصور المحلية لا تظهر على جهاز مختلف في هذه النسخة.</p>`}
+      ${d.mode === "gift" ? `<div class="fixed-art"><strong>2027</strong><span>Mariah Carey • Christmas</span></div>` : ""}
+      <iframe id="ytFrame" class="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+      <a class="btn yt-link" href="${ytWatchUrl}" target="_blank" rel="noreferrer">افتح أغنية ماريا كاري على يوتيوب</a>
       <div class="quote">${d.m}</div>
       ${d.confess ? `<div class="quote" style="border-color:rgba(255,62,127,0.45);color:#ffd6e7">${d.confess}</div>` : ""}
       <a class="btn make" href="index.html">اعمل واحدة أنت كمان</a>
@@ -148,16 +119,10 @@ if (view) {
       lock.style.display = "none"; view.style.display = "block";
       window.boom?.(85); setTimeout(() => window.boom?.(60), 350);
       const yt = document.getElementById("ytFrame");
-      if (yt && d.yt) {
+      if (yt) {
         yt.style.display = "block";
-        yt.src = `https://www.youtube.com/embed/${d.yt}?autoplay=1&playsinline=1`;
+        yt.src = `https://www.youtube.com/embed/${MARIAH_YT_ID}?autoplay=1&playsinline=1`;
       }
     };
-
-    if (imgs.length) {
-      let cur = 0; const deck = document.getElementById("deck"), bars = document.getElementById("bars"), slides = [...deck.querySelectorAll("img")];
-      const paint = () => { slides.forEach((im, i) => im.classList.toggle("show", i === cur)); bars.innerHTML = imgs.map((_, i) => `<i class="${i <= cur ? "on" : ""}"></i>`).join(""); };
-      paint(); deck.onclick = () => { cur = (cur + 1) % imgs.length; paint(); window.boom?.(25); };
-    }
   }
 }

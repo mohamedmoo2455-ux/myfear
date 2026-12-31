@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #04070d;
-      --surface: rgba(8, 14, 24, 0.72);
+      --surface: rgba(8, 14, 24, 0.74);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
       --muted: rgba(248, 250, 252, 0.68);
@@ -23,7 +23,6 @@
       background:
         radial-gradient(900px circle at 50% 18%, rgba(16, 185, 129, 0.18), transparent 55%),
         radial-gradient(650px circle at 82% 72%, rgba(245, 196, 81, 0.14), transparent 55%),
-        radial-gradient(600px circle at 18% 80%, rgba(255, 62, 127, 0.12), transparent 55%),
         var(--bg);
       display: flex; align-items: center; justify-content: center; padding: 20px;
       position: relative; overflow-x: hidden;
@@ -31,7 +30,7 @@
     .tree-backdrop {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       display: flex; align-items: center; justify-content: center;
-      opacity: 0.42; filter: blur(0.4px) drop-shadow(0 0 55px rgba(16, 185, 129, 0.25));
+      opacity: 0.4; filter: drop-shadow(0 0 55px rgba(16, 185, 129, 0.25));
     }
     .tree-backdrop svg { width: min(680px, 115vw); height: auto; }
     .shell {
@@ -41,7 +40,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       border-radius: 30px; padding: 26px 22px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255,255,255,0.09);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
     }
     .glow-line {
       position: absolute; top: 0; left: 16%; right: 16%; height: 2px;
@@ -70,7 +69,7 @@
     .btn:active { transform: scale(0.97); }
     .btn-primary {
       background: linear-gradient(115deg, var(--gold), #eab308, var(--emerald));
-      color: #05080d; box-shadow: 0 12px 32px rgba(16, 185, 129, 0.22);
+      color: #05080d;
     }
     .btn-glass { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
     .btn-wa { background: #25d366; color: #051b0e; }
@@ -83,14 +82,11 @@
       margin-bottom: 10px; outline: none;
     }
     input:focus, textarea:focus { border-color: rgba(245, 196, 81, 0.7); }
-    .upload {
-      display: block; width: 100%; padding: 14px; text-align: center;
-      border: 1px dashed rgba(255,255,255,0.24); border-radius: 16px;
-      background: rgba(255,255,255,0.03); font-size: 13px; font-weight: 700;
-      color: var(--muted); cursor: pointer; margin-bottom: 10px;
+    .fixed-tag {
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #a7f3d0; border-radius: 16px; padding: 11px 14px; font-size: 12px;
+      font-weight: 700; margin-bottom: 10px;
     }
-    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-    .thumbs img { width: 100%; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
     .ready-card {
       background: rgba(0, 0, 0, 0.48); border: 1px solid rgba(245, 196, 81, 0.35);
       border-radius: 20px; padding: 16px; margin: 14px 0 18px;
@@ -98,7 +94,6 @@
     }
     .ready-card span { font-size: 13px; font-weight: 700; color: var(--gold); }
     .dot-ok { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 14px #34d399; }
-    .note { font-size: 11px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
     .foot { margin-top: 18px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.38); }
   </style>
 </head>
@@ -117,9 +112,6 @@
       <polygon points="200,265 48,465 352,465" fill="url(#pine)"/>
       <rect x="180" y="465" width="40" height="48" rx="6" fill="#451a03" fill-opacity="0.6"/>
       <circle cx="200" cy="48" r="7" fill="#f5c451"/>
-      <circle cx="155" cy="195" r="4" fill="#fde68a"/><circle cx="245" cy="205" r="4" fill="#ff3e7f"/>
-      <circle cx="128" cy="318" r="4.5" fill="#38bdf8"/><circle cx="272" cy="310" r="4.5" fill="#f5c451"/>
-      <circle cx="105" cy="440" r="5" fill="#f5c451"/><circle cx="295" cy="435" r="5" fill="#34d399"/>
     </svg>
   </div>
 
@@ -130,7 +122,7 @@
       <span class="pill">2027 EDITION</span>
     </div>
     <h1 class="hero-title">اعملها<br />في 2027.</h1>
-    <p class="hero-sub">كارت 2027 برسالتك وأغنيتك، أو كلمة صراحة تفتح بلمسة احتفالية على الموبايل.</p>
+    <p class="hero-sub">كارت 2027 ثابت بصورة جاهزة وأغنية ماريا كاري، أو كلمة صراحة تفتح بلمسة واحدة على الموبايل.</p>
     <div class="actions">
       <button class="btn btn-primary" id="goGift">كارت 2027</button>
       <button class="btn btn-glass" id="goConfess">صراحة</button>
@@ -150,13 +142,7 @@
     </div>
     <div id="giftFields">
       <textarea id="msg" rows="2" placeholder="اكتب رسالتك...">سنة جديدة سعيدة علينا يا رب، ودايماً مع بعض.</textarea>
-      <input id="ytUrl" placeholder="لينك أغنية يوتيوب (اختياري)" />
-      <label class="upload">
-        + اختار صور للمعاينة المحلية (حد أقصى 4)
-        <input type="file" id="photos" accept="image/*" multiple style="display:none" />
-      </label>
-      <div class="thumbs" id="thumbs"></div>
-      <p class="note">ملاحظة: في النسخة الخفيفة بدون قاعدة بيانات، الصور بتظهر في نفس المتصفح بس ومش بتتنقل لموبايل غيرك لحد ربط التخزين.</p>
+      <div class="fixed-tag">صورة 2027 ثابتة + أغنية Mariah Carey جاهزة تلقائياً</div>
       <textarea id="confess" rows="2" placeholder="تزود كلمة صراحة لـ 2027؟ (اختياري)"></textarea>
     </div>
     <div id="confessFields" style="display:none">
@@ -169,7 +155,7 @@
     <div class="glow-line"></div>
     <span class="pill" style="margin-bottom:10px;display:inline-block">جاهز للإرسال</span>
     <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900">هديتك اتظبطت</h2>
-    <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها على واتساب، وأول ما يفتحها هتشتغل عنده بالرسالة والأغنية.</p>
+    <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها على واتساب، وهتفتح عنده بنفس الصورة والأغنية.</p>
     <div class="ready-card">
       <span>hedyty / 2027</span>
       <span class="dot-ok"></span>
