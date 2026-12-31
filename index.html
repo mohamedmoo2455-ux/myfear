@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hedyty — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #04070d;
+      --surface: rgba(8, 14, 24, 0.72);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.68);
+      --gold: #f5c451;
+      --emerald: #10b981;
+      --rose: #ff3e7f;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(900px circle at 50% 18%, rgba(16, 185, 129, 0.18), transparent 55%),
+        radial-gradient(650px circle at 82% 72%, rgba(245, 196, 81, 0.14), transparent 55%),
+        radial-gradient(600px circle at 18% 80%, rgba(255, 62, 127, 0.12), transparent 55%),
+        var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      position: relative; overflow-x: hidden;
+    }
+    /* شجرة كريسماس مضيئة بعمق في الخلفية */
+    .tree-backdrop {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0.42; filter: blur(0.4px) drop-shadow(0 0 55px rgba(16, 185, 129, 0.25));
+    }
+    .tree-backdrop svg { width: min(680px, 115vw); height: auto; }
+    .shell {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border-radius: 30px; padding: 26px 22px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255,255,255,0.09);
+    }
+    .glow-line {
+      position: absolute; top: 0; left: 16%; right: 16%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+    }
+    .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--muted); }
+    .pill {
+      font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+      background: rgba(245, 196, 81, 0.14); color: var(--gold);
+      border: 1px solid rgba(245, 196, 81, 0.32);
+    }
+    .hero-title {
+      font-size: 32px; font-weight: 900; line-height: 1.18; margin: 0 0 8px;
+      background: linear-gradient(125deg, #ffffff 25%, #fde68a 65%, #6ee7b7 100%);
+      -webkit-background-clip: text; color: transparent;
+    }
+    .hero-sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; line-height: 1.6; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%; border: 0; border-radius: 18px; padding: 14px 16px;
+      font-size: 14px; font-weight: 800; cursor: pointer;
+      transition: transform 0.15s ease;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(115deg, var(--gold), #eab308, var(--emerald));
+      color: #05080d; box-shadow: 0 12px 32px rgba(16, 185, 129, 0.22);
+    }
+    .btn-glass { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
+    .btn-wa { background: #25d366; color: #051b0e; }
+    .head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .back { background: none; border: 0; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input, textarea {
+      width: 100%; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border);
+      color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 14px;
+      margin-bottom: 10px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: rgba(245, 196, 81, 0.7); }
+    .upload {
+      display: block; width: 100%; padding: 14px; text-align: center;
+      border: 1px dashed rgba(255,255,255,0.24); border-radius: 16px;
+      background: rgba(255,255,255,0.03); font-size: 13px; font-weight: 700;
+      color: var(--muted); cursor: pointer; margin-bottom: 10px;
+    }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .thumbs img { width: 100%; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+    .ready-card {
+      background: rgba(0, 0, 0, 0.48); border: 1px solid rgba(245, 196, 81, 0.35);
+      border-radius: 20px; padding: 16px; margin: 14px 0 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ready-card span { font-size: 13px; font-weight: 700; color: var(--gold); }
+    .dot-ok { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 14px #34d399; }
+    .foot { margin-top: 18px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.38); }
+  </style>
+</head>
+<body>
+  <div class="tree-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 400 540" fill="none">
+      <defs>
+        <linearGradient id="pine" x1="200" y1="40" x2="200" y2="490" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.55"/>
+          <stop offset="55%" stop-color="#065f46" stop-opacity="0.38"/>
+          <stop offset="100%" stop-color="#022c22" stop-opacity="0.1"/>
+        </linearGradient>
+      </defs>
+      <polygon points="200,55 95,220 305,220" fill="url(#pine)"/>
+      <polygon points="200,155 72,340 328,340" fill="url(#pine)"/>
+      <polygon points="200,265 48,465 352,465" fill="url(#pine)"/>
+      <rect x="180" y="465" width="40" height="48" rx="6" fill="#451a03" fill-opacity="0.6"/>
+      <circle cx="200" cy="48" r="7" fill="#f5c451"/>
+      <circle cx="155" cy="195" r="4" fill="#fde68a"/><circle cx="245" cy="205" r="4" fill="#ff3e7f"/>
+      <circle cx="128" cy="318" r="4.5" fill="#38bdf8"/><circle cx="272" cy="310" r="4.5" fill="#f5c451"/>
+      <circle cx="105" cy="440" r="5" fill="#f5c451"/><circle cx="295" cy="435" r="5" fill="#34d399"/>
+    </svg>
+  </div>
+
+  <main class="shell" id="intro">
+    <div class="glow-line"></div>
+    <div class="brand">
+      <span class="brand-name">HEDYTY</span>
+      <span class="pill">2027 EDITION</span>
+    </div>
+    <h1 class="hero-title">اعملها<br />قبل ما السنة تبدأ.</h1>
+    <p class="hero-sub">كارت 2027 بصوركم وأغنيتكم، أو كلمة صراحة تفتح بلمسة احتفالية على الموبايل.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="goGift">كارت 2027</button>
+      <button class="btn btn-glass" id="goConfess">صراحة</button>
+    </div>
+    <div class="foot"> — 2027</div>
+  </main>
+
+  <form class="shell" id="form" style="display:none">
+    <div class="glow-line"></div>
+    <div class="head-row">
+      <strong id="modeTitle" style="font-size:16px;color:var(--gold)">كارت 2027</strong>
+      <button type="button" class="back" id="backIntro">رجوع</button>
+    </div>
+    <div class="grid2">
+      <input id="sender" placeholder="اسمك" required />
+      <input id="receiver" placeholder="اسم الشخص" required />
+    </div>
+    <div id="giftFields">
+      <textarea id="msg" rows="2" placeholder="اكتب رسالتك...">سنة جديدة سعيدة علينا يا رب، ودايماً مع بعض.</textarea>
+      <input id="ytUrl" placeholder="لينك أغنية يوتيوب (اختياري)" />
+      <label class="upload">
+        + اختار صور (حد أقصى 4)
+        <input type="file" id="photos" accept="image/*" multiple style="display:none" />
+      </label>
+      <div class="thumbs" id="thumbs"></div>
+      <textarea id="confess" rows="2" placeholder="تزود كلمة صراحة قبل 2027؟ (اختياري)"></textarea>
+    </div>
+    <div id="confessFields" style="display:none">
+      <textarea id="confessOnly" rows="3" placeholder="اكتب اللي نفسك تقوله قبل 2027..."></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit" style="margin-top:4px">جهّز اللينك</button>
+  </form>
+
+  <section class="shell" id="ready" style="display:none;text-align:center">
+    <div class="glow-line"></div>
+    <span class="pill" style="margin-bottom:10px;display:inline-block">جاهز للإرسال</span>
+    <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900">هديتك اتظبطت</h2>
+    <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها على واتساب، وأول ما يفتحها هتشتغل عنده بالأغنية والصور.</p>
+    <div class="ready-card">
+      <span>hedyty / 2027</span>
+      <span class="dot-ok"></span>
+    </div>
+    <a class="btn btn-wa" id="waShare" target="_blank">ابعت على واتساب</a>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn btn-glass" id="copyBtn">انسخ اللينك</button>
+      <button class="btn btn-primary" id="newOne">واحدة جديدة</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
