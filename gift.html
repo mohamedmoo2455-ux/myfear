@@ -8,7 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#030408; --gold:#f5c451; --neon:#ff2e7a; --muted:rgba(248,250,252,0.7); }
+    :root {
+      --bg: #03060c;
+      --gold: #f5c451;
+      --neon: #ff2e7a;
+      --muted: rgba(248, 250, 252, 0.72);
+    }
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body {
       margin: 0; min-height: 100vh; color: #fff; background: var(--bg);
@@ -17,44 +22,59 @@
     canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
     .stage { position: relative; z-index: 2; width: 100%; max-width: 410px; }
     .frame {
-      min-height: 640px; border-radius: 38px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.16);
-      background:
-        linear-gradient(180deg, rgba(3,4,8,0.22) 0%, rgba(3,4,8,0.88) 55%, #030408 100%),
-        url("gift-bg.jpg") center/cover no-repeat;
-      box-shadow: 0 35px 100px rgba(0,0,0,0.85);
-      padding: 26px 22px;
+      min-height: 640px; border-radius: 34px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: #050a12;
+      background-image:
+        linear-gradient(180deg, rgba(3, 6, 12, 0.35) 0%, rgba(3, 6, 12, 0.88) 62%, #03060c 100%),
+        url("gift-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.85);
+      padding: 24px 20px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; }
     .chip {
       padding: 5px 12px; border-radius: 999px;
-      background: rgba(245,196,81,0.18); color: var(--gold); border: 1px solid rgba(245,196,81,0.45);
+      background: rgba(245, 196, 81, 0.18); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.45);
     }
     .btn {
-      width: 100%; border: 0; border-radius: 999px; padding: 15px 18px;
+      width: 100%; border: 0; border-radius: 999px; padding: 14px 18px;
       font-size: 14px; font-weight: 900; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; justify-content: center; margin-top: 10px;
     }
     .open { background: linear-gradient(90deg, var(--gold), var(--neon)); color: #05060b; font-size: 15px; }
-    .make { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px); }
+    .make {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(12px);
+    }
     .eq-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 14px; border-radius: 999px; margin-bottom: 12px;
-      background: rgba(3,4,8,0.65); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(10px);
-      font-size: 12px; font-weight: 800;
+      padding: 11px 14px; border-radius: 999px; margin: 12px 0;
+      background: rgba(3, 6, 12, 0.68); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px); font-size: 12px; font-weight: 800;
     }
     .bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
-    .bars i { width: 3px; height: 6px; border-radius: 999px; background: var(--gold); display: block; animation: eq .9s ease-in-out infinite; }
-    .bars i:nth-child(2){ animation-delay:.15s; height:12px; }
-    .bars i:nth-child(3){ animation-delay:.3s; height:9px; }
-    .bars i:nth-child(4){ animation-delay:.45s; height:14px; }
-    @keyframes eq { 0%,100%{transform:scaleY(.4)} 50%{transform:scaleY(1.1)} }
-    .audio-btn { background: rgba(245,196,81,0.2); color: var(--gold); border: 0; border-radius: 999px; padding: 5px 12px; font-weight: 900; cursor: pointer; }
+    .bars i {
+      width: 3px; height: 6px; border-radius: 999px; background: var(--gold);
+      display: block; animation: eq 0.9s ease-in-out infinite;
+    }
+    .bars i:nth-child(2) { animation-delay: 0.15s; height: 12px; }
+    .bars i:nth-child(3) { animation-delay: 0.3s; height: 9px; }
+    .bars i:nth-child(4) { animation-delay: 0.45s; height: 14px; }
+    .bars.paused i { animation-play-state: paused; height: 5px; }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.1); } }
+    .audio-btn {
+      background: rgba(245, 196, 81, 0.2); color: var(--gold);
+      border: 0; border-radius: 999px; padding: 5px 12px; font-weight: 900; cursor: pointer;
+    }
     .quote {
-      padding: 16px; border-radius: 24px; margin-bottom: 10px;
-      background: rgba(3,4,8,0.68); border: 1px solid rgba(255,255,255,0.16);
-      backdrop-filter: blur(12px); font-size: 15px; line-height: 1.7; white-space: pre-line; text-align: center;
+      padding: 16px; border-radius: 22px; margin-bottom: 10px;
+      background: rgba(3, 6, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px); font-size: 15px; line-height: 1.7;
+      white-space: pre-line; text-align: center;
     }
   </style>
 </head>
@@ -69,12 +89,12 @@
         <span style="color:var(--muted)">LOCKED</span>
       </div>
       <div>
-        <h2 id="lockTitle" style="margin:0 0 6px;font-size:38px;font-weight:900;line-height:1.05">مفاجأة ليك</h2>
+        <h2 id="lockTitle" style="margin:0 0 6px;font-size:36px;font-weight:900;line-height:1.05">مفاجأة ليك</h2>
         <p id="lockSub" style="margin:0 0 20px;font-size:13px;color:var(--muted)">دوس افتح عشان تبدأ اللحظة</p>
         <button class="btn open" id="openBtn">افتح الهدية</button>
       </div>
     </div>
-    <div class="frame" id="view" style="display:none; justify-content:flex-start;"></div>
+    <div class="frame" id="view" style="display:none; justify-content:space-between;"></div>
   </div>
   <script src="app.js"></script>
 </body>
