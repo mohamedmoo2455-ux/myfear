@@ -3,69 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هدية 2027</title>
+  <title>2027 Drop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #04070d; --surface: rgba(8, 14, 24, 0.78);
-      --border: rgba(255,255,255,0.14); --gold: #f5c451; --emerald: #10b981;
-    }
+    :root { --bg:#030408; --gold:#f5c451; --neon:#ff2e7a; --muted:rgba(248,250,252,0.7); }
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; color: #fff; padding: 20px;
+      margin: 0; min-height: 100vh; color: #fff; background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    .stage { position: relative; z-index: 2; width: 100%; max-width: 410px; }
+    .frame {
+      min-height: 640px; border-radius: 38px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
       background:
-        radial-gradient(900px circle at 50% 15%, rgba(16, 185, 129, 0.18), transparent 55%),
-        radial-gradient(650px circle at 80% 75%, rgba(245, 196, 81, 0.14), transparent 55%),
-        var(--bg);
-      display: flex; align-items: center; justify-content: center;
+        linear-gradient(180deg, rgba(3,4,8,0.22) 0%, rgba(3,4,8,0.88) 55%, #030408 100%),
+        url("gift-bg.jpg") center/cover no-repeat;
+      box-shadow: 0 35px 100px rgba(0,0,0,0.85);
+      padding: 26px 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .stage { position: relative; z-index: 3; width: 100%; max-width: 420px; }
-    .shell {
-      background: var(--surface); border: 1px solid var(--border);
-      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border-radius: 30px; padding: 26px 22px; text-align: center;
-      box-shadow: 0 32px 90px rgba(0,0,0,0.75);
-    }
-    .pill {
-      display: inline-block; font-size: 11px; font-weight: 800; padding: 5px 12px;
-      border-radius: 999px; background: rgba(245,196,81,0.14); color: var(--gold);
-      border: 1px solid rgba(245,196,81,0.32);
-    }
-    .orb {
-      width: 82px; height: 82px; margin: 16px auto; border-radius: 26px;
-      background: linear-gradient(135deg, var(--gold), var(--emerald));
-      display: grid; place-items: center; font-size: 32px; color: #05080d; font-weight: 900;
-      animation: float 2.5s ease-in-out infinite;
-    }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-    .gift-img {
-      width: 100%; aspect-ratio: 4/3; object-fit: cover;
-      border-radius: 22px; border: 1px solid var(--border); margin: 12px 0;
-    }
-    .audio-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(0,0,0,0.45); border: 1px solid var(--border);
-      border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; font-size: 12px;
-    }
-    .audio-btn {
-      background: rgba(245,196,81,0.16); color: var(--gold);
-      border: 1px solid rgba(245,196,81,0.35); border-radius: 12px;
-      padding: 6px 12px; font-weight: 800; cursor: pointer;
-    }
-    .quote {
-      background: rgba(0,0,0,0.45); border: 1px solid var(--border);
-      border-radius: 20px; padding: 15px; font-size: 15px; line-height: 1.7;
-      white-space: pre-line; margin-bottom: 12px;
+    .top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; }
+    .chip {
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(245,196,81,0.18); color: var(--gold); border: 1px solid rgba(245,196,81,0.45);
     }
     .btn {
-      display: block; width: 100%; padding: 14px; border-radius: 18px; border: 0;
-      font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer; margin-top: 10px;
+      width: 100%; border: 0; border-radius: 999px; padding: 15px 18px;
+      font-size: 14px; font-weight: 900; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 10px;
     }
-    .open { background: linear-gradient(115deg, var(--gold), var(--emerald)); color: #05080d; font-size: 15px; }
-    .make { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--border); }
+    .open { background: linear-gradient(90deg, var(--gold), var(--neon)); color: #05060b; font-size: 15px; }
+    .make { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px); }
+    .eq-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 999px; margin-bottom: 12px;
+      background: rgba(3,4,8,0.65); border: 1px solid rgba(255,255,255,0.16); backdrop-filter: blur(10px);
+      font-size: 12px; font-weight: 800;
+    }
+    .bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+    .bars i { width: 3px; height: 6px; border-radius: 999px; background: var(--gold); display: block; animation: eq .9s ease-in-out infinite; }
+    .bars i:nth-child(2){ animation-delay:.15s; height:12px; }
+    .bars i:nth-child(3){ animation-delay:.3s; height:9px; }
+    .bars i:nth-child(4){ animation-delay:.45s; height:14px; }
+    @keyframes eq { 0%,100%{transform:scaleY(.4)} 50%{transform:scaleY(1.1)} }
+    .audio-btn { background: rgba(245,196,81,0.2); color: var(--gold); border: 0; border-radius: 999px; padding: 5px 12px; font-weight: 900; cursor: pointer; }
+    .quote {
+      padding: 16px; border-radius: 24px; margin-bottom: 10px;
+      background: rgba(3,4,8,0.68); border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(12px); font-size: 15px; line-height: 1.7; white-space: pre-line; text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -73,14 +63,18 @@
   <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
 
   <div class="stage">
-    <div class="shell" id="lock">
-      <span class="pill">2027 • DROP</span>
-      <div class="orb">27</div>
-      <h2 id="lockTitle" style="margin:6px 0 4px;font-size:24px;font-weight:900">مفاجأة ليك</h2>
-      <p id="lockSub" style="margin:0 0 18px;font-size:13px;color:rgba(255,255,255,0.65)">دوس افتح عشان تشوف الهدية وتسمع الأغنية</p>
-      <button class="btn open" id="openBtn">افتح الهدية</button>
+    <div class="frame" id="lock">
+      <div class="top">
+        <span class="chip">2027 DROP</span>
+        <span style="color:var(--muted)">LOCKED</span>
+      </div>
+      <div>
+        <h2 id="lockTitle" style="margin:0 0 6px;font-size:38px;font-weight:900;line-height:1.05">مفاجأة ليك</h2>
+        <p id="lockSub" style="margin:0 0 20px;font-size:13px;color:var(--muted)">دوس افتح عشان تبدأ اللحظة</p>
+        <button class="btn open" id="openBtn">افتح الهدية</button>
+      </div>
     </div>
-    <div class="shell" id="view" style="display:none"></div>
+    <div class="frame" id="view" style="display:none; justify-content:flex-start;"></div>
   </div>
   <script src="app.js"></script>
 </body>

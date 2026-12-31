@@ -6,141 +6,157 @@
   <title>Hedyty — 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #04070d;
-      --surface: rgba(8, 14, 24, 0.74);
-      --border: rgba(255, 255, 255, 0.14);
-      --text: #f8fafc;
-      --muted: rgba(248, 250, 252, 0.68);
+      --bg: #030408;
+      --ink: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.65);
       --gold: #f5c451;
-      --emerald: #10b981;
+      --neon: #ff2e7a;
+      --mint: #10b981;
     }
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; color: var(--text);
+      margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      overflow-x: hidden;
+    }
+    .aura {
+      position: fixed; inset: -25%; pointer-events: none; z-index: 0;
       background:
-        radial-gradient(900px circle at 50% 18%, rgba(16, 185, 129, 0.18), transparent 55%),
-        radial-gradient(650px circle at 82% 72%, rgba(245, 196, 81, 0.14), transparent 55%),
-        var(--bg);
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-      position: relative; overflow-x: hidden;
+        conic-gradient(from 140deg at 50% 45%, rgba(255,46,122,0.22), rgba(16,185,129,0.2), rgba(245,196,81,0.26), rgba(255,46,122,0.22));
+      filter: blur(90px);
+      animation: spin 18s linear infinite;
     }
-    .shell {
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .frame {
       position: relative; z-index: 2;
-      width: 100%; max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-      border-radius: 30px; padding: 26px 22px;
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+      width: 100%; max-width: 410px; min-height: 640px;
+      border-radius: 38px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background:
+        linear-gradient(180deg, rgba(3,4,8,0.25) 0%, rgba(3,4,8,0.86) 58%, #030408 100%),
+        url("gift-bg.jpg") center/cover no-repeat;
+      box-shadow: 0 35px 100px rgba(0,0,0,0.85);
+      padding: 26px 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .glow-line {
-      position: absolute; top: 0; left: 16%; right: 16%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--emerald), transparent);
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .wordmark { font-weight: 900; letter-spacing: 3px; font-size: 12px; color: rgba(255,255,255,0.8); }
+    .year-chip {
+      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 900;
+      background: rgba(245,196,81,0.18); color: var(--gold); border: 1px solid rgba(245,196,81,0.45);
+      backdrop-filter: blur(8px);
     }
-    .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--muted); }
-    .pill {
-      font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
-      background: rgba(245, 196, 81, 0.14); color: var(--gold);
-      border: 1px solid rgba(245, 196, 81, 0.32);
+    .display-title {
+      font-size: clamp(38px, 10vw, 52px); font-weight: 900; line-height: 0.98;
+      margin: 0 0 12px; letter-spacing: -1px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.65);
     }
-    .hero-title {
-      font-size: 32px; font-weight: 900; line-height: 1.18; margin: 0 0 8px;
-      background: linear-gradient(125deg, #ffffff 25%, #fde68a 65%, #6ee7b7 100%);
+    .display-title span {
+      display: block;
+      background: linear-gradient(90deg, var(--gold), #fff, var(--neon));
       -webkit-background-clip: text; color: transparent;
     }
-    .hero-sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; line-height: 1.6; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; line-height: 1.6; }
+
+    .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn {
-      width: 100%; border: 0; border-radius: 18px; padding: 14px 16px;
-      font-size: 14px; font-weight: 800; cursor: pointer;
-      transition: transform 0.15s ease;
+      border: 0; border-radius: 999px; padding: 15px 18px;
+      font-size: 14px; font-weight: 900; cursor: pointer;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: linear-gradient(115deg, var(--gold), #eab308, var(--emerald));
-      color: #05080d;
+    .btn:active { transform: scale(0.96); }
+    .btn-neon {
+      background: linear-gradient(90deg, var(--gold), var(--neon));
+      color: #06070c; box-shadow: 0 14px 35px rgba(255,46,122,0.35);
     }
-    .btn-glass { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid var(--border); }
-    .btn-wa { background: #25d366; color: #051b0e; }
-    .head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .back { background: none; border: 0; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-blur {
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px);
+    }
+    .btn-wa { background: #25d366; color: #05180d; width: 100%; }
+
+    .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .back { background: none; border: 0; color: var(--muted); font-weight: 800; cursor: pointer; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     input, textarea {
-      width: 100%; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border);
-      color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 14px;
-      margin-bottom: 10px; outline: none;
+      width: 100%; background: rgba(3,4,8,0.68); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; border-radius: 20px; padding: 13px 15px; font-size: 14px;
+      margin-bottom: 10px; outline: none; backdrop-filter: blur(10px);
     }
-    input:focus, textarea:focus { border-color: rgba(245, 196, 81, 0.7); }
-    .fixed-tag {
-      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #a7f3d0; border-radius: 16px; padding: 11px 14px; font-size: 12px;
-      font-weight: 700; margin-bottom: 10px;
+    input:focus, textarea:focus { border-color: var(--gold); }
+    .lock-strip {
+      padding: 11px 14px; border-radius: 18px; margin-bottom: 12px;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35);
+      color: #a7f3d0; font-size: 12px; font-weight: 800;
     }
-    .ready-card {
-      background: rgba(0, 0, 0, 0.48); border: 1px solid rgba(245, 196, 81, 0.35);
-      border-radius: 20px; padding: 16px; margin: 14px 0 18px;
+    .ready-box {
+      padding: 18px; border-radius: 24px; margin: 14px 0 18px;
+      background: rgba(3,4,8,0.72); border: 1px solid rgba(245,196,81,0.45);
       display: flex; align-items: center; justify-content: space-between;
     }
-    .ready-card span { font-size: 13px; font-weight: 700; color: var(--gold); }
-    .dot-ok { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 14px #34d399; }
-    .foot { margin-top: 18px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.38); }
+    .pulse { width: 11px; height: 11px; border-radius: 50%; background: #34d399; box-shadow: 0 0 16px #34d399; }
   </style>
 </head>
 <body>
-  <main class="shell" id="intro">
-    <div class="glow-line"></div>
-    <div class="brand">
-      <span class="brand-name">HEDYTY</span>
-      <span class="pill">2027 EDITION</span>
+  <div class="aura"></div>
+
+  <main class="frame" id="intro">
+    <div class="top">
+      <span class="wordmark">HEDYTY</span>
+      <span class="year-chip">2027 DROP</span>
     </div>
-    <h1 class="hero-title">اعملها<br />في 2027.</h1>
-    <p class="hero-sub">كارت 2027 بصورة ثابتة وأغنية ماريا كاري، أو كلمة صراحة تفتح بلمسة واحدة على الموبايل.</p>
-    <div class="actions">
-      <button class="btn btn-primary" id="goGift">كارت 2027</button>
-      <button class="btn btn-glass" id="goConfess">صراحة</button>
+    <div>
+      <h1 class="display-title">مش رسالة.<br /><span>مود 2027.</span></h1>
+      <p class="sub">كارت 2027 بصورة جاهزة وأغنية ماريا كاري، أو صراحة تفتح بلمسة واحدة.</p>
+      <div class="dock">
+        <button class="btn btn-neon" id="goGift">كارت 2027</button>
+        <button class="btn btn-blur" id="goConfess">صراحة</button>
+      </div>
     </div>
-    <div class="foot">hedyty.vercel.app • 2027</div>
   </main>
 
-  <form class="shell" id="form" style="display:none">
-    <div class="glow-line"></div>
-    <div class="head-row">
-      <strong id="modeTitle" style="font-size:16px;color:var(--gold)">كارت 2027</strong>
+  <form class="frame" id="form" style="display:none; justify-content:flex-start;">
+    <div class="head">
+      <strong id="modeTitle" style="color:var(--gold);font-size:16px">كارت 2027</strong>
       <button type="button" class="back" id="backIntro">رجوع</button>
     </div>
-    <div class="grid2">
+    <div class="row">
       <input id="sender" placeholder="اسمك" required />
       <input id="receiver" placeholder="اسم الشخص" required />
     </div>
     <div id="giftFields">
       <textarea id="msg" rows="2" placeholder="اكتب رسالتك...">سنة جديدة سعيدة علينا يا رب، ودايماً مع بعض.</textarea>
-      <div class="fixed-tag">صورة 2027 + أغنية Mariah Carey جاهزين من الملفات</div>
-      <textarea id="confess" rows="2" placeholder="تزود كلمة صراحة لـ 2027؟ (اختياري)"></textarea>
+      <div class="lock-strip">صورة 2027 + Mariah Carey جاهزين تلقائياً</div>
+      <textarea id="confess" rows="2" placeholder="كلمة صراحة لـ 2027؟ (اختياري)"></textarea>
     </div>
     <div id="confessFields" style="display:none">
       <textarea id="confessOnly" rows="3" placeholder="اكتب اللي نفسك تقوله في 2027..."></textarea>
     </div>
-    <button class="btn btn-primary" type="submit" style="margin-top:4px">جهّز اللينك</button>
+    <button class="btn btn-neon" type="submit" style="margin-top:auto">اطلع اللينك</button>
   </form>
 
-  <section class="shell" id="ready" style="display:none;text-align:center">
-    <div class="glow-line"></div>
-    <span class="pill" style="margin-bottom:10px;display:inline-block">جاهز للإرسال</span>
-    <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900">هديتك اتظبطت</h2>
-    <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها على واتساب، وهتفتح عنده بنفس الصورة والأغنية.</p>
-    <div class="ready-card">
-      <span>hedyty / 2027</span>
-      <span class="dot-ok"></span>
+  <section class="frame" id="ready" style="display:none; text-align:center;">
+    <div class="top">
+      <span class="wordmark">READY</span>
+      <span class="year-chip">2027</span>
     </div>
-    <a class="btn btn-wa" id="waShare" target="_blank">ابعت على واتساب</a>
-    <div class="actions" style="margin-top:10px">
-      <button class="btn btn-glass" id="copyBtn">انسخ اللينك</button>
-      <button class="btn btn-primary" id="newOne">واحدة جديدة</button>
+    <div>
+      <h2 style="margin:0 0 6px;font-size:30px;font-weight:900">اتظبطت 🔥</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها واتساب وهتفتح عنده بنفس المود والأغنية.</p>
+      <div class="ready-box">
+        <span style="color:var(--gold);font-weight:800;font-size:13px">hedyty / 2027</span>
+        <span class="pulse"></span>
+      </div>
+      <a class="btn btn-wa" id="waShare" target="_blank">ابعت على واتساب</a>
+      <div class="dock" style="margin-top:10px">
+        <button class="btn btn-blur" id="copyBtn">انسخ اللينك</button>
+        <button class="btn btn-neon" id="newOne">واحدة جديدة</button>
+      </div>
     </div>
   </section>
 
