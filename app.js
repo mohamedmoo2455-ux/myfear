@@ -3,6 +3,7 @@ const enc = (o) => {
   let s = ""; b.forEach(x => s += String.fromCharCode(x));
   return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 };
+
 const dec = (t) => {
   try {
     const b64 = t.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - t.length % 4) % 4);
@@ -11,10 +12,13 @@ const dec = (t) => {
     return JSON.parse(new TextDecoder().decode(bytes));
   } catch { return null; }
 };
+
 const ytId = (url = "") => {
-  const m = url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  const clean = url.trim();
+  const m = clean.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
   return m ? m[1] : "";
 };
+
 const compress = (file, maxW = 640, q = 0.62) => new Promise(res => {
   const r = new FileReader();
   r.onload = e => {
@@ -45,7 +49,11 @@ if (fx) {
   };
   (function tick() {
     ctx.clearRect(0, 0, fx.width, fx.height);
-    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .08; p.life -= .018; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col; ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill(); });
+    ps.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .08; p.life -= .018;
+      ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+    });
     ps = ps.filter(p => p.life > 0); requestAnimationFrame(tick);
   })();
 }
@@ -61,7 +69,7 @@ if (form) {
     mode = m;
     intro.style.display = "none";
     form.style.display = "block";
-    document.getElementById("modeTitle").textContent = m === "confess" ? "صراحة قبل 2027" : "كارت 2027";
+    document.getElementById("modeTitle").textContent = m === "confess" ? "صراحة 2027" : "كارت 2027";
     document.getElementById("giftFields").style.display = m === "gift" ? "block" : "none";
     document.getElementById("confessFields").style.display = m === "confess" ? "block" : "none";
   };
@@ -121,14 +129,16 @@ if (view) {
     lockSub.textContent = d.mode === "confess" ? `كلمة صراحة من ${d.s}` : `كارت 2027 من ${d.s}`;
     let imgs = []; try { imgs = JSON.parse(sessionStorage.getItem("hedyty_g_" + token.slice(0, 20)) || "[]"); } catch {}
 
+    const ytWatchUrl = d.yt ? `https://www.youtube.com/watch?v=${d.yt}` : "";
+
     view.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f5c451;font-weight:800;margin-bottom:8px">
         <span>${d.mode === "confess" ? "صراحة 2027" : "2027 EDITION"}</span>
         <span style="color:rgba(255,255,255,0.65)">من ${d.s}</span>
       </div>
       <h2 style="margin:6px 0 10px;font-size:26px;font-weight:900">إلى ${d.r}</h2>
-      ${d.yt ? `<iframe id="ytFrame" class="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe>` : ""}
-      ${imgs.length ? `<div class="deck" id="deck"><div class="bars" id="bars"></div>${imgs.map((s, i) => `<img src="${s}" class="${i === 0 ? "show" : ""}" />`).join("")}</div>` : ""}
+      ${d.yt ? `<iframe id="ytFrame" class="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe><a class="btn yt-link" href="${ytWatchUrl}" target="_blank" rel="noreferrer">افتح الأغنية على يوتيوب</a>` : ""}
+      ${imgs.length ? `<div class="deck" id="deck"><div class="bars" id="bars"></div>${imgs.map((s, i) => `<img src="${s}" class="${i === 0 ? "show" : ""}" />`).join("")}</div>` : `<p style="font-size:11px;color:rgba(255,255,255,0.45);margin:6px 0 10px">الصور المحلية لا تظهر على جهاز مختلف في هذه النسخة.</p>`}
       <div class="quote">${d.m}</div>
       ${d.confess ? `<div class="quote" style="border-color:rgba(255,62,127,0.45);color:#ffd6e7">${d.confess}</div>` : ""}
       <a class="btn make" href="index.html">اعمل واحدة أنت كمان</a>
@@ -138,7 +148,10 @@ if (view) {
       lock.style.display = "none"; view.style.display = "block";
       window.boom?.(85); setTimeout(() => window.boom?.(60), 350);
       const yt = document.getElementById("ytFrame");
-      if (yt && d.yt) { yt.style.display = "block"; yt.src = `https://www.youtube.com/embed/${d.yt}?autoplay=1`; }
+      if (yt && d.yt) {
+        yt.style.display = "block";
+        yt.src = `https://www.youtube.com/embed/${d.yt}?autoplay=1&playsinline=1`;
+      }
     };
 
     if (imgs.length) {

@@ -16,7 +16,6 @@
       --muted: rgba(248, 250, 252, 0.68);
       --gold: #f5c451;
       --emerald: #10b981;
-      --rose: #ff3e7f;
     }
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body {
@@ -29,7 +28,6 @@
       display: flex; align-items: center; justify-content: center; padding: 20px;
       position: relative; overflow-x: hidden;
     }
-    /* شجرة كريسماس مضيئة بعمق في الخلفية */
     .tree-backdrop {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       display: flex; align-items: center; justify-content: center;
@@ -100,6 +98,7 @@
     }
     .ready-card span { font-size: 13px; font-weight: 700; color: var(--gold); }
     .dot-ok { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 14px #34d399; }
+    .note { font-size: 11px; color: var(--muted); margin: 0 0 12px; line-height: 1.5; }
     .foot { margin-top: 18px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.38); }
   </style>
 </head>
@@ -130,13 +129,13 @@
       <span class="brand-name">HEDYTY</span>
       <span class="pill">2027 EDITION</span>
     </div>
-    <h1 class="hero-title">اعملها<br />قبل ما السنة تبدأ.</h1>
-    <p class="hero-sub">كارت 2027 بصوركم وأغنيتكم، أو كلمة صراحة تفتح بلمسة احتفالية على الموبايل.</p>
+    <h1 class="hero-title">اعملها<br />في 2027.</h1>
+    <p class="hero-sub">كارت 2027 برسالتك وأغنيتك، أو كلمة صراحة تفتح بلمسة احتفالية على الموبايل.</p>
     <div class="actions">
       <button class="btn btn-primary" id="goGift">كارت 2027</button>
       <button class="btn btn-glass" id="goConfess">صراحة</button>
     </div>
-    <div class="foot"> — 2027</div>
+    <div class="foot">hedyty.vercel.app • 2027</div>
   </main>
 
   <form class="shell" id="form" style="display:none">
@@ -153,14 +152,15 @@
       <textarea id="msg" rows="2" placeholder="اكتب رسالتك...">سنة جديدة سعيدة علينا يا رب، ودايماً مع بعض.</textarea>
       <input id="ytUrl" placeholder="لينك أغنية يوتيوب (اختياري)" />
       <label class="upload">
-        + اختار صور (حد أقصى 4)
+        + اختار صور للمعاينة المحلية (حد أقصى 4)
         <input type="file" id="photos" accept="image/*" multiple style="display:none" />
       </label>
       <div class="thumbs" id="thumbs"></div>
-      <textarea id="confess" rows="2" placeholder="تزود كلمة صراحة قبل 2027؟ (اختياري)"></textarea>
+      <p class="note">ملاحظة: في النسخة الخفيفة بدون قاعدة بيانات، الصور بتظهر في نفس المتصفح بس ومش بتتنقل لموبايل غيرك لحد ربط التخزين.</p>
+      <textarea id="confess" rows="2" placeholder="تزود كلمة صراحة لـ 2027؟ (اختياري)"></textarea>
     </div>
     <div id="confessFields" style="display:none">
-      <textarea id="confessOnly" rows="3" placeholder="اكتب اللي نفسك تقوله قبل 2027..."></textarea>
+      <textarea id="confessOnly" rows="3" placeholder="اكتب اللي نفسك تقوله في 2027..."></textarea>
     </div>
     <button class="btn btn-primary" type="submit" style="margin-top:4px">جهّز اللينك</button>
   </form>
@@ -169,7 +169,7 @@
     <div class="glow-line"></div>
     <span class="pill" style="margin-bottom:10px;display:inline-block">جاهز للإرسال</span>
     <h2 style="margin:6px 0 4px;font-size:24px;font-weight:900">هديتك اتظبطت</h2>
-    <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها على واتساب، وأول ما يفتحها هتشتغل عنده بالأغنية والصور.</p>
+    <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها على واتساب، وأول ما يفتحها هتشتغل عنده بالرسالة والأغنية.</p>
     <div class="ready-card">
       <span>hedyty / 2027</span>
       <span class="dot-ok"></span>
