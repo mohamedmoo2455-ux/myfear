@@ -3,163 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hedyty — 2027</title>
+  <title>2027 Drop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #030408;
-      --ink: #f8fafc;
-      --muted: rgba(248, 250, 252, 0.65);
+      --bg: #03060c;
       --gold: #f5c451;
       --neon: #ff2e7a;
-      --mint: #10b981;
+      --muted: rgba(248, 250, 252, 0.72);
     }
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body {
-      margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+      margin: 0; min-height: 100vh; color: #fff; background: var(--bg);
       display: flex; align-items: center; justify-content: center; padding: 14px;
-      overflow-x: hidden;
     }
-    .aura {
-      position: fixed; inset: -25%; pointer-events: none; z-index: 0;
-      background:
-        conic-gradient(from 140deg at 50% 45%, rgba(255,46,122,0.22), rgba(16,185,129,0.2), rgba(245,196,81,0.26), rgba(255,46,122,0.22));
-      filter: blur(90px);
-      animation: spin 18s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
+    canvas#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+    .stage { position: relative; z-index: 2; width: 100%; max-width: 410px; }
     .frame {
-      position: relative; z-index: 2;
-      width: 100%; max-width: 410px; min-height: 640px;
-      border-radius: 38px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.16);
-      background:
-        linear-gradient(180deg, rgba(3,4,8,0.25) 0%, rgba(3,4,8,0.86) 58%, #030408 100%),
-        url("gift-bg.jpg") center/cover no-repeat;
-      box-shadow: 0 35px 100px rgba(0,0,0,0.85);
-      padding: 26px 22px;
+      min-height: 640px; border-radius: 34px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: #050a12;
+      background-image:
+        linear-gradient(180deg, rgba(3, 6, 12, 0.35) 0%, rgba(3, 6, 12, 0.88) 62%, #03060c 100%),
+        url("gift-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.85);
+      padding: 24px 20px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .top { display: flex; align-items: center; justify-content: space-between; }
-    .wordmark { font-weight: 900; letter-spacing: 3px; font-size: 12px; color: rgba(255,255,255,0.8); }
-    .year-chip {
-      padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 900;
-      background: rgba(245,196,81,0.18); color: var(--gold); border: 1px solid rgba(245,196,81,0.45);
-      backdrop-filter: blur(8px);
+    .top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 800; }
+    .chip {
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(245, 196, 81, 0.18); color: var(--gold); border: 1px solid rgba(245, 196, 81, 0.45);
     }
-    .display-title {
-      font-size: clamp(38px, 10vw, 52px); font-weight: 900; line-height: 0.98;
-      margin: 0 0 12px; letter-spacing: -1px;
-      text-shadow: 0 10px 30px rgba(0,0,0,0.65);
-    }
-    .display-title span {
-      display: block;
-      background: linear-gradient(90deg, var(--gold), #fff, var(--neon));
-      -webkit-background-clip: text; color: transparent;
-    }
-    .sub { font-size: 14px; color: var(--muted); margin: 0 0 22px; line-height: 1.6; }
-
-    .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .btn {
-      border: 0; border-radius: 999px; padding: 15px 18px;
-      font-size: 14px; font-weight: 900; cursor: pointer;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.15s ease;
+      width: 100%; border: 0; border-radius: 999px; padding: 14px 18px;
+      font-size: 14px; font-weight: 900; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; margin-top: 10px;
     }
-    .btn:active { transform: scale(0.96); }
-    .btn-neon {
-      background: linear-gradient(90deg, var(--gold), var(--neon));
-      color: #06070c; box-shadow: 0 14px 35px rgba(255,46,122,0.35);
+    .open { background: linear-gradient(90deg, var(--gold), var(--neon)); color: #05060b; font-size: 15px; }
+    .make {
+      background: rgba(255, 255, 255, 0.12); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22); backdrop-filter: blur(12px);
     }
-    .btn-blur {
-      background: rgba(255,255,255,0.12); color: #fff;
-      border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(12px);
+    .eq-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 999px; margin: 12px 0;
+      background: rgba(3, 6, 12, 0.68); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px); font-size: 12px; font-weight: 800;
     }
-    .btn-wa { background: #25d366; color: #05180d; width: 100%; }
-
-    .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .back { background: none; border: 0; color: var(--muted); font-weight: 800; cursor: pointer; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    input, textarea {
-      width: 100%; background: rgba(3,4,8,0.68); border: 1px solid rgba(255,255,255,0.18);
-      color: #fff; border-radius: 20px; padding: 13px 15px; font-size: 14px;
-      margin-bottom: 10px; outline: none; backdrop-filter: blur(10px);
+    .bars { display: flex; align-items: flex-end; gap: 3px; height: 14px; }
+    .bars i {
+      width: 3px; height: 6px; border-radius: 999px; background: var(--gold);
+      display: block; animation: eq 0.9s ease-in-out infinite;
     }
-    input:focus, textarea:focus { border-color: var(--gold); }
-    .lock-strip {
-      padding: 11px 14px; border-radius: 18px; margin-bottom: 12px;
-      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35);
-      color: #a7f3d0; font-size: 12px; font-weight: 800;
+    .bars i:nth-child(2) { animation-delay: 0.15s; height: 12px; }
+    .bars i:nth-child(3) { animation-delay: 0.3s; height: 9px; }
+    .bars i:nth-child(4) { animation-delay: 0.45s; height: 14px; }
+    .bars.paused i { animation-play-state: paused; height: 5px; }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1.1); } }
+    .audio-btn {
+      background: rgba(245, 196, 81, 0.2); color: var(--gold);
+      border: 0; border-radius: 999px; padding: 5px 12px; font-weight: 900; cursor: pointer;
     }
-    .ready-box {
-      padding: 18px; border-radius: 24px; margin: 14px 0 18px;
-      background: rgba(3,4,8,0.72); border: 1px solid rgba(245,196,81,0.45);
-      display: flex; align-items: center; justify-content: space-between;
+    .quote {
+      padding: 16px; border-radius: 22px; margin-bottom: 10px;
+      background: rgba(3, 6, 12, 0.72); border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px); font-size: 15px; line-height: 1.7;
+      white-space: pre-line; text-align: center;
     }
-    .pulse { width: 11px; height: 11px; border-radius: 50%; background: #34d399; box-shadow: 0 0 16px #34d399; }
   </style>
 </head>
 <body>
-  <div class="aura"></div>
+  <canvas id="fx"></canvas>
+  <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
 
-  <main class="frame" id="intro">
-    <div class="top">
-      <span class="wordmark">HEDYTY</span>
-      <span class="year-chip">2027 DROP</span>
-    </div>
-    <div>
-      <h1 class="display-title">مش رسالة.<br /><span>مود 2027.</span></h1>
-      <p class="sub">كارت 2027 بصورة جاهزة وأغنية ماريا كاري، أو صراحة تفتح بلمسة واحدة.</p>
-      <div class="dock">
-        <button class="btn btn-neon" id="goGift">كارت 2027</button>
-        <button class="btn btn-blur" id="goConfess">صراحة</button>
+  <div class="stage">
+    <div class="frame" id="lock">
+      <div class="top">
+        <span class="chip">2027 DROP</span>
+        <span style="color:var(--muted)">LOCKED</span>
+      </div>
+      <div>
+        <h2 id="lockTitle" style="margin:0 0 6px;font-size:36px;font-weight:900;line-height:1.05">مفاجأة ليك</h2>
+        <p id="lockSub" style="margin:0 0 20px;font-size:13px;color:var(--muted)">دوس افتح عشان تبدأ اللحظة</p>
+        <button class="btn open" id="openBtn">افتح الهدية</button>
       </div>
     </div>
-  </main>
-
-  <form class="frame" id="form" style="display:none; justify-content:flex-start;">
-    <div class="head">
-      <strong id="modeTitle" style="color:var(--gold);font-size:16px">كارت 2027</strong>
-      <button type="button" class="back" id="backIntro">رجوع</button>
-    </div>
-    <div class="row">
-      <input id="sender" placeholder="اسمك" required />
-      <input id="receiver" placeholder="اسم الشخص" required />
-    </div>
-    <div id="giftFields">
-      <textarea id="msg" rows="2" placeholder="اكتب رسالتك...">سنة جديدة سعيدة علينا يا رب، ودايماً مع بعض.</textarea>
-      <div class="lock-strip">صورة 2027 + Mariah Carey جاهزين تلقائياً</div>
-      <textarea id="confess" rows="2" placeholder="كلمة صراحة لـ 2027؟ (اختياري)"></textarea>
-    </div>
-    <div id="confessFields" style="display:none">
-      <textarea id="confessOnly" rows="3" placeholder="اكتب اللي نفسك تقوله في 2027..."></textarea>
-    </div>
-    <button class="btn btn-neon" type="submit" style="margin-top:auto">اطلع اللينك</button>
-  </form>
-
-  <section class="frame" id="ready" style="display:none; text-align:center;">
-    <div class="top">
-      <span class="wordmark">READY</span>
-      <span class="year-chip">2027</span>
-    </div>
-    <div>
-      <h2 style="margin:0 0 6px;font-size:30px;font-weight:900">اتظبطت 🔥</h2>
-      <p style="margin:0;font-size:13px;color:var(--muted)">ابعتها واتساب وهتفتح عنده بنفس المود والأغنية.</p>
-      <div class="ready-box">
-        <span style="color:var(--gold);font-weight:800;font-size:13px">hedyty / 2027</span>
-        <span class="pulse"></span>
-      </div>
-      <a class="btn btn-wa" id="waShare" target="_blank">ابعت على واتساب</a>
-      <div class="dock" style="margin-top:10px">
-        <button class="btn btn-blur" id="copyBtn">انسخ اللينك</button>
-        <button class="btn btn-neon" id="newOne">واحدة جديدة</button>
-      </div>
-    </div>
-  </section>
-
+    <div class="frame" id="view" style="display:none; justify-content:space-between;"></div>
+  </div>
   <script src="app.js"></script>
 </body>
 </html>
