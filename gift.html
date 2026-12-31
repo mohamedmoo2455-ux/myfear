@@ -41,40 +41,43 @@
       animation: float 2.5s ease-in-out infinite;
     }
     @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-    .fixed-art {
-      width: 100%; aspect-ratio: 4/3; border-radius: 22px; overflow: hidden;
-      border: 1px solid var(--border); margin: 12px 0;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(245,196,81,0.35), transparent 55%),
-        linear-gradient(160deg, #064e3b, #090d1a 70%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px;
+    .gift-img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      border-radius: 22px; border: 1px solid var(--border); margin: 12px 0;
     }
-    .fixed-art strong { font-size: 38px; font-weight: 900; color: #fde68a; letter-spacing: 2px; }
-    .fixed-art span { font-size: 12px; color: rgba(255,255,255,0.78); font-weight: 700; }
+    .audio-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(0,0,0,0.45); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; font-size: 12px;
+    }
+    .audio-btn {
+      background: rgba(245,196,81,0.16); color: var(--gold);
+      border: 1px solid rgba(245,196,81,0.35); border-radius: 12px;
+      padding: 6px 12px; font-weight: 800; cursor: pointer;
+    }
     .quote {
       background: rgba(0,0,0,0.45); border: 1px solid var(--border);
       border-radius: 20px; padding: 15px; font-size: 15px; line-height: 1.7;
       white-space: pre-line; margin-bottom: 12px;
     }
-    iframe.yt { width: 100%; height: 185px; border: 0; border-radius: 18px; margin-bottom: 10px; display: none; }
     .btn {
       display: block; width: 100%; padding: 14px; border-radius: 18px; border: 0;
       font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer; margin-top: 10px;
     }
     .open { background: linear-gradient(115deg, var(--gold), var(--emerald)); color: #05080d; font-size: 15px; }
-    .yt-link { background: rgba(245,196,81,0.14); color: var(--gold); border: 1px solid rgba(245,196,81,0.35); }
     .make { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid var(--border); }
   </style>
 </head>
 <body>
   <canvas id="fx"></canvas>
+  <audio id="bgm" src="song.mp3" loop preload="auto"></audio>
+
   <div class="stage">
     <div class="shell" id="lock">
       <span class="pill">2027 • DROP</span>
       <div class="orb">27</div>
       <h2 id="lockTitle" style="margin:6px 0 4px;font-size:24px;font-weight:900">مفاجأة ليك</h2>
-      <p id="lockSub" style="margin:0 0 18px;font-size:13px;color:rgba(255,255,255,0.65)">دوس افتح عشان تشوف الهدية</p>
+      <p id="lockSub" style="margin:0 0 18px;font-size:13px;color:rgba(255,255,255,0.65)">دوس افتح عشان تشوف الهدية وتسمع الأغنية</p>
       <button class="btn open" id="openBtn">افتح الهدية</button>
     </div>
     <div class="shell" id="view" style="display:none"></div>

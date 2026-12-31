@@ -1,4 +1,4 @@
-const MARIAH_YT_ID = "0RyjWuK4okA"; // All I Want for Christmas Is You
+const GIFT_IMAGE = "gift-bg.jpg"; // غيّرها لـ gift-bg.png لو صورتك PNG
 
 const enc = (o) => {
   const b = new TextEncoder().encode(JSON.stringify(o));
@@ -91,6 +91,7 @@ if (view) {
   const token = new URLSearchParams(location.search).get("d") || "";
   const d = dec(token);
   const lock = document.getElementById("lock");
+  const bgm = document.getElementById("bgm");
 
   if (!d) {
     lock.style.display = "none"; view.style.display = "block";
@@ -99,17 +100,17 @@ if (view) {
     lockTitle.textContent = `إلى ${d.r}`;
     lockSub.textContent = d.mode === "confess" ? `كلمة صراحة من ${d.s}` : `كارت 2027 من ${d.s}`;
 
-    const ytWatchUrl = `https://www.youtube.com/watch?v=${MARIAH_YT_ID}`;
-
     view.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#f5c451;font-weight:800;margin-bottom:8px">
         <span>${d.mode === "confess" ? "صراحة 2027" : "2027 EDITION"}</span>
         <span style="color:rgba(255,255,255,0.65)">من ${d.s}</span>
       </div>
       <h2 style="margin:6px 0 10px;font-size:26px;font-weight:900">إلى ${d.r}</h2>
-      ${d.mode === "gift" ? `<div class="fixed-art"><strong>2027</strong><span>Mariah Carey • Christmas</span></div>` : ""}
-      <iframe id="ytFrame" class="yt" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      <a class="btn yt-link" href="${ytWatchUrl}" target="_blank" rel="noreferrer">افتح أغنية ماريا كاري على يوتيوب</a>
+      ${d.mode === "gift" ? `<img class="gift-img" src="${GIFT_IMAGE}" alt="2027" />` : ""}
+      <div class="audio-bar">
+        <span>Mariah Carey • Christmas</span>
+        <button type="button" class="audio-btn" id="toggleAudio">إيقاف</button>
+      </div>
       <div class="quote">${d.m}</div>
       ${d.confess ? `<div class="quote" style="border-color:rgba(255,62,127,0.45);color:#ffd6e7">${d.confess}</div>` : ""}
       <a class="btn make" href="index.html">اعمل واحدة أنت كمان</a>
@@ -118,11 +119,19 @@ if (view) {
     document.getElementById("openBtn").onclick = () => {
       lock.style.display = "none"; view.style.display = "block";
       window.boom?.(85); setTimeout(() => window.boom?.(60), 350);
-      const yt = document.getElementById("ytFrame");
-      if (yt) {
-        yt.style.display = "block";
-        yt.src = `https://www.youtube.com/embed/${MARIAH_YT_ID}?autoplay=1&playsinline=1`;
-      }
+      bgm?.play().catch(() => {});
     };
+
+    const toggleBtn = document.getElementById("toggleAudio");
+    toggleBtn?.addEventListener("click", () => {
+      if (!bgm) return;
+      if (bgm.paused) {
+        bgm.play().catch(() => {});
+        toggleBtn.textContent = "إيقاف";
+      } else {
+        bgm.pause();
+        toggleBtn.textContent = "تشغيل";
+      }
+    });
   }
 }

@@ -27,12 +27,6 @@
       display: flex; align-items: center; justify-content: center; padding: 20px;
       position: relative; overflow-x: hidden;
     }
-    .tree-backdrop {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0.4; filter: drop-shadow(0 0 55px rgba(16, 185, 129, 0.25));
-    }
-    .tree-backdrop svg { width: min(680px, 115vw); height: auto; }
     .shell {
       position: relative; z-index: 2;
       width: 100%; max-width: 440px;
@@ -98,23 +92,6 @@
   </style>
 </head>
 <body>
-  <div class="tree-backdrop" aria-hidden="true">
-    <svg viewBox="0 0 400 540" fill="none">
-      <defs>
-        <linearGradient id="pine" x1="200" y1="40" x2="200" y2="490" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#34d399" stop-opacity="0.55"/>
-          <stop offset="55%" stop-color="#065f46" stop-opacity="0.38"/>
-          <stop offset="100%" stop-color="#022c22" stop-opacity="0.1"/>
-        </linearGradient>
-      </defs>
-      <polygon points="200,55 95,220 305,220" fill="url(#pine)"/>
-      <polygon points="200,155 72,340 328,340" fill="url(#pine)"/>
-      <polygon points="200,265 48,465 352,465" fill="url(#pine)"/>
-      <rect x="180" y="465" width="40" height="48" rx="6" fill="#451a03" fill-opacity="0.6"/>
-      <circle cx="200" cy="48" r="7" fill="#f5c451"/>
-    </svg>
-  </div>
-
   <main class="shell" id="intro">
     <div class="glow-line"></div>
     <div class="brand">
@@ -122,7 +99,7 @@
       <span class="pill">2027 EDITION</span>
     </div>
     <h1 class="hero-title">اعملها<br />في 2027.</h1>
-    <p class="hero-sub">كارت 2027 ثابت بصورة جاهزة وأغنية ماريا كاري، أو كلمة صراحة تفتح بلمسة واحدة على الموبايل.</p>
+    <p class="hero-sub">كارت 2027 بصورة ثابتة وأغنية ماريا كاري، أو كلمة صراحة تفتح بلمسة واحدة على الموبايل.</p>
     <div class="actions">
       <button class="btn btn-primary" id="goGift">كارت 2027</button>
       <button class="btn btn-glass" id="goConfess">صراحة</button>
@@ -142,7 +119,7 @@
     </div>
     <div id="giftFields">
       <textarea id="msg" rows="2" placeholder="اكتب رسالتك...">سنة جديدة سعيدة علينا يا رب، ودايماً مع بعض.</textarea>
-      <div class="fixed-tag">صورة 2027 ثابتة + أغنية Mariah Carey جاهزة تلقائياً</div>
+      <div class="fixed-tag">صورة 2027 + أغنية Mariah Carey جاهزين من الملفات</div>
       <textarea id="confess" rows="2" placeholder="تزود كلمة صراحة لـ 2027؟ (اختياري)"></textarea>
     </div>
     <div id="confessFields" style="display:none">
